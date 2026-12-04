@@ -27,5 +27,21 @@ for i in range(len(the_forest)):
 
                 x_increment += 1
 
+# print(number_of_squares)
+
+for i in range(len(the_forest)):
+    for j in range(len(the_forest[i])):
+        if the_forest[i][j] == '#':
+            for x in range(j + 1, len(the_forest[i])):
+                for y in range(i + 1, len(the_forest)):
+                    if the_forest[y][x] == '#':
+                        x_diff = x - j
+                        y_diff = y - i
+
+                        if (j - y_diff) >= 0 and (i + x_diff) < len(the_forest):
+                            if the_forest[i + x_diff][j - y_diff] == '#':
+                                if (i + x_diff + y_diff) < len(the_forest) and (j - y_diff + x_diff) < len(the_forest[i]):
+                                    if the_forest[i + x_diff + y_diff][j - y_diff + x_diff] == '#':
+                                        number_of_squares += 1
 
 print(number_of_squares)
