@@ -1,8 +1,15 @@
-barcodes = []
+# part 1
+# barcodes = []
 
-with open ('barcodes.txt', 'r') as file:
+# with open ('barcodes.txt', 'r') as file:
+#     for line in file:
+#         barcodes.append(line.strip())
+
+# part 2
+barcode = ""
+with open('barcodes.txt', 'r') as file:
     for line in file:
-        barcodes.append(line.strip())
+        barcode += line.strip()
 
 
 def calculate_fewest_instructions(barcode):
@@ -21,31 +28,43 @@ def calculate_fewest_instructions(barcode):
     if all(color == barcode_colours[0] for color in barcode_colours):    # o??oo or ??y?y?y for example
         return 1
 
-    def check_instructions():
-        instruction = ""
-        simulated_barcode = ""     
+    length = len(set(barcode_colours))
 
-        required_colors_and_pos = {} 
+    def check_instructions(length):
+        required_colors_and_pos = {}
 
-        for char in (barcode_colours):
-            required_colors_and_pos.setdefault(char)
+        conflict = True
+        while conflict:
+            conflict = False
+            for index, char in enumerate(barcode):
+                if char == "?":
+                    continue
+                
+                instruction_index = index % length
+                if instruction_index not in required_colors_and_pos:
+                    required_colors_and_pos.update({instruction_index: char})
+                else:
+                    if char != required_colors_and_pos[instruction_index]:
+                        conflict = True
+                        break
 
-        length = len(set(barcode_colours))
-        
-        for index, char in enumerate(barcode[:length]):
-            if char != '?':
-                required_colors_and_pos.update({f"{char}": index})
+            if conflict:
+                length += 1
+                required_colors_and_pos = {}
 
-        possible_combos = get_all_possible_combinations(length, required_colors_and_pos)   
-       
-    return check_instructions()
+        return length
 
+    return check_instructions(length)
 
-# instruction = random.choice(possible_combos)
-#             simulated_barcode += [instruction[counter % length] for counter in range(len(barcode))]
-            
-#             correspondings = zip(list(barcode), list(simulated_barcode))
-#             matched = True
-#             for tuple_element in correspondings:
-#                 if tuple_element[0] != '?' and tuple_element[0] != tuple_element[1]:
-#                     possible_combos.remove(instruction)
+# part 1
+# instructions = 0
+
+# for barcode in barcodes:
+#     length = calculate_fewest_instructions(barcode)
+#     instructions += length
+
+# print(instructions)
+
+# part 2
+length = calculate_fewest_instructions(barcode)
+print(length)
