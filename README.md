@@ -1,3 +1,3 @@
 My attempt at the Christmas Advent Coding Challenge 2026.
 
-No Artificial Intelligence has or will be utilised at all. 
+The aim is to only resort to the use of Artificial Intelligence if I cannot find any way to solve a problem.
