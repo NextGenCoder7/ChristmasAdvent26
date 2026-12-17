@@ -1,3 +1,5 @@
+from collections import deque
+
 buttons = []
 
 with open('microwave_buttons.txt', 'r') as file:
@@ -74,7 +76,19 @@ working_num = 0
 #             generated_nums.add(working_num)
 #             working_num = 0
 
+# part 2
+generated_nums.add(0)
+queue = deque([0])
 
+while queue:
+    working_num = queue.popleft()
+
+    for button in buttons:
+        new_num = apply_button(working_num, button)
+
+        if new_num <= 9999 and new_num not in generated_nums:
+            generated_nums.add(new_num)
+            queue.append(new_num)
 
 total = 0
 for number in generated_nums:
